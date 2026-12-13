@@ -11,16 +11,8 @@ from homeassistant.components.sensor import (
     SensorEntityDescription,
     SensorStateClass,
 )
-from homeassistant.const import (
-    ATTR_CONFIGURATION_URL,
-    ATTR_IDENTIFIERS,
-    ATTR_MANUFACTURER,
-    ATTR_MODEL,
-    ATTR_NAME,
-    ATTR_SW_VERSION,
-)
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.helpers.device_registry import DeviceEntryType
+from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.typing import StateType
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
@@ -29,7 +21,6 @@ from . import EPAConfigEntry
 from .collector import Collector
 from .const import (
     AQI_SOURCE_OVERALL,
-    ATTR_ENTRY_TYPE,
     ATTRIBUTION,
     CONF_AQI_SOURCE,
     CONF_LEGACY_UNIQUE_IDS,
@@ -476,15 +467,15 @@ class EPAQualitySensor(CoordinatorEntity[EPADataUpdateCoordinator], SensorEntity
         else:
             self._attr_available = True
 
-        self._attr_device_info = {
-            ATTR_IDENTIFIERS: {(DOMAIN, entry.entry_id)},
-            ATTR_NAME: entry.title,
-            ATTR_MANUFACTURER: MANUFACTURER,
-            ATTR_MODEL: "EPA Air Quality",
-            ATTR_ENTRY_TYPE: DeviceEntryType.SERVICE,
-            ATTR_SW_VERSION: self._coordinator.get_version,
-            ATTR_CONFIGURATION_URL: "https://portal.api.epa.vic.gov.au/",
-        }
+        self._attr_device_info = DeviceInfo(
+            identifiers={(DOMAIN, entry.entry_id)},
+            name=entry.title,
+            manufacturer=MANUFACTURER,
+            model="EPA Air Quality",
+            entry_type=DeviceEntryType.SERVICE,
+            sw_version=self._coordinator.get_version,
+            configuration_url="https://portal.api.epa.vic.gov.au/",
+        )
 
         self._unique_id = f"epa_api_{entity_description.name}"
 
