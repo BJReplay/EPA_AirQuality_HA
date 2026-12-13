@@ -5,7 +5,7 @@
 [![hacs_downloads](https://img.shields.io/github/downloads/BJReplay/EPA_AirQuality_HA/latest/total?style=for-the-badge)](https://github.com/BJReplay/EPA_AirQuality_HA/releases/latest)
 ![GitHub License](https://img.shields.io/github/license/BJReplay/EPA_AirQuality_HA?style=for-the-badge)
 ![GitHub commit activity](https://img.shields.io/github/commit-activity/y/BJReplay/EPA_AirQuality_HA?style=for-the-badge)
-![Maintenance](https://img.shields.io/maintenance/yes/2026?style=for-the-badge)
+![Maintenance](https://img.shields.io/maintenance/yes/2027?style=for-the-badge)
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=BJReplay&repository=EPA_AirQuality_HA&category=integration)
 
